@@ -1,0 +1,47 @@
+<div class="dashboard-wrapper">
+    <h1 class="title">Gestión SENASA</h1>
+  
+    <!-- Sección de Productos -->
+    <div class="card product-card">
+      <h2>📦 Productos Agrícolas</h2>
+      <input type="text" [(ngModel)]="newProduct" placeholder="Nombre del producto" />
+      <div class="actions">
+        <button class="btn green" (click)="addProduct()">Agregar</button>
+      </div>
+      <ul>
+        <li *ngFor="let p of products; let i = index">
+          {{ p }}
+          <button class="btn yellow" (click)="editProduct(i)">Editar</button>
+          <button class="btn red" (click)="removeProduct(i)">Eliminar</button>
+        </li>
+      </ul>
+    </div>
+  
+    <!-- Sección de Inspectores -->
+    <div class="card inspector-card">
+      <h2>🧑‍🌾 Inspectores SENASA</h2>
+      <input type="text" [(ngModel)]="newInspector" placeholder="Nombre del inspector" />
+      <div class="actions">
+        <button class="btn blue" (click)="addInspector()">Agregar</button>
+      </div>
+      <ul>
+        <li *ngFor="let i of inspectors; let j = index">
+          {{ i }}
+          <button class="btn yellow" (click)="editInspector(j)">Editar</button>
+          <button class="btn red" (click)="removeInspector(j)">Eliminar</button>
+        </li>
+      </ul>
+    </div>
+  
+    <!-- Sección de Carrusel -->
+    <div class="card carousel-card">
+      <h2>🌄 Galería Agrícola</h2>
+      <div class="carousel">
+        <img *ngFor="let img of carouselImages" [src]="img" />
+      </div>
+    </div>
+  
+    <!-- ALERTA -->
+    <div *ngIf="alertMessage" class="alert" [ngClass]="alertType">{{ alertMessage }}</div>
+  </div>
+  
